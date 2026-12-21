@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MA SEY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbfbfa;
+  --ice:#e9ecee;
+  --label:#d9dde0;
+  --steel:#8d9296;
+  --ink:#111;
+  --mute:#7b7f82;
+  --wood:#c89863;
+  --line:rgba(17,17,17,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Jost',system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.caps{text-transform:uppercase;letter-spacing:.28em;font-size:11px;font-weight:400}
+.serif{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 28px;color:var(--ink);background:linear-gradient(var(--paper) 55%,rgba(251,251,250,0))}
+header nav{display:flex;gap:26px}
+header nav:last-child{justify-content:flex-end}
+header a{position:relative}
+header a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:currentColor;transition:width .4s ease}
+header a:hover::after{width:100%}
+
+/* woven label logo */
+.label{display:inline-block;background:var(--label);color:#2a2c2e;padding:7px 18px 6px;font-size:12px;letter-spacing:.42em;font-weight:400;position:relative;transform-origin:50% 0;animation:sway 6s ease-in-out infinite;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(0,0,0,.04) 0 1px,transparent 1px 3px)}
+.label img{display:block;height:9px;width:auto;object-fit:contain;opacity:.85}
+.logo-wrap{mix-blend-mode:normal}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100vh;min-height:640px;display:grid;place-items:center;overflow:hidden;background:
+  linear-gradient(var(--paper),var(--paper)) padding-box}
+.brick{position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px);
+  background-size:120px 40px,120px 80px}
+.giant{position:absolute;top:50%;left:50%;transform:translate(-50%,-58%);width:min(118vw,1500px);opacity:.07;user-select:none;pointer-events:none}
+.giant img{width:100%;height:auto}
+.stage{position:relative;width:min(340px,70vw);aspect-ratio:300/620;perspective:900px;z-index:2;margin-top:40px}
+.form{width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.form svg{width:100%;height:100%;overflow:visible}
+.look{opacity:0;transform:translateY(-18px);transform-box:view-box;-webkit-transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.look.on{opacity:1;transform:translateY(0)}
+.measure{opacity:0;transition:opacity .5s}
+.stage:hover .measure{opacity:1}
+.measure text{font-family:'Jost';font-size:7px;letter-spacing:.2em;fill:var(--mute)}
+.measure line{stroke:var(--mute);stroke-width:.5;stroke-dasharray:2 2}
+
+.hero-meta{position:absolute;left:28px;bottom:28px;z-index:3;line-height:2}
+.looks{position:absolute;right:28px;bottom:28px;z-index:3;text-align:right}
+.looks button{all:unset;cursor:pointer;display:block;padding:4px 0;color:var(--mute);transition:color .3s,transform .3s}
+.looks button.on{color:var(--ink);transform:translateX(-8px)}
+.looks button .serif{font-size:15px;letter-spacing:0;text-transform:none;margin-left:10px}
+.hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:3;color:var(--mute)}
+
+/* ---------- marquee ---------- */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:16px 0;background:var(--paper)}
+.track{display:flex;width:max-content;animation:run 32s linear infinite}
+.track span{padding:0 36px}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* ---------- collection ---------- */
+section{padding:110px 28px}
+.head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:40px;gap:20px}
+.head h2{font-size:clamp(34px,6vw,76px);font-weight:300;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.grid figure{position:relative;aspect-ratio:3/4;background:var(--ice);overflow:hidden;cursor:pointer}
+.grid figure:nth-child(2),.grid figure:nth-child(5){transform:translateY(60px)}
+.grid img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
+.grid picture{position:absolute;inset:0}
+.grid picture.alt{opacity:0;transition:opacity .7s ease}
+.grid figure:hover picture.alt{opacity:1}
+.grid figure:hover img{transform:scale(1.03)}
+.ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.grid figcaption{position:absolute;left:14px;right:14px;bottom:12px;display:flex;justify-content:space-between;transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.grid figure:hover figcaption{transform:none}
+
+/* ---------- details / steel ball ---------- */
+.details{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;background:var(--ice)}
+.ballbox{aspect-ratio:1;display:grid;place-items:center;position:relative}
+.ball{width:46%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at var(--hx,35%) var(--hy,30%),#fff 0 4%,#d7dadc 14%,#8b9094 42%,#3c3f42 72%,#1b1c1e 100%);
+  box-shadow:0 40px 50px -30px rgba(0,0,0,.45)}
+.ball.small{position:absolute;width:12%}
+.ball.s1{left:12%;top:18%}.ball.s2{right:14%;bottom:20%;width:9%}.ball.s3{right:22%;top:14%;width:6%}
+.details p{font-size:clamp(20px,2.4vw,30px);line-height:1.45;max-width:30ch}
+.details .caps{display:block;margin-bottom:24px;color:var(--mute)}
+
+/* ---------- notify ---------- */
+.notify{text-align:center;padding:140px 28px}
+.notify h2{font-size:clamp(40px,8vw,110px);font-weight:300;letter-spacing:.04em;margin:18px 0 34px}
+.notify form{display:flex;max-width:460px;margin:0 auto;border-bottom:1px solid var(--ink)}
+.notify input{flex:1;border:0;background:none;padding:14px 4px;font:inherit;font-size:15px;outline:none}
+.notify button{all:unset;cursor:pointer;padding:0 6px}
+
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;padding:28px;border-top:1px solid var(--line);color:var(--mute)}
+
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:760px){
+  header{padding:14px 16px}
+  header nav{gap:14px}
+  header nav .hide-m{display:none}
+  section{padding:80px 16px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .grid figure:nth-child(n){transform:none}
+  .grid figcaption{transform:none}
+  .details{grid-template-columns:1fr;gap:20px}
+  .hero-meta{left:16px;bottom:16px}
+  .looks{right:16px;bottom:16px}
+  .hint{display:none}
+  .head{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.look{transform:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+
+<header>
+  <nav class="caps">
+    <a href="#collection">Collection</a>
+    <a href="#details" class="hide-m">Atelier</a>
+  </nav>
+  <a href="#" class="logo-wrap" aria-label="MA SEY home"><span class="label"><img src="logo/ma-sey-logo-tight.svg" alt="MA SEY"></span></a>
+  <nav class="caps">
+    <a href="#notify" class="hide-m">Contact</a>
+    <a href="#notify">Bag (0)</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<main>
+<div class="hero" id="hero">
+  <div class="brick"></div>
+  <div class="giant" aria-hidden="true"><img src="logo/ma-sey-logo-tight.svg" alt=""></div>
+
+  <div class="stage" id="stage">
+    <div class="form" id="form">
+      <svg viewBox="0 0 300 620" aria-label="Dress form wearing look from the collection">
+        <defs>
+          <radialGradient id="steel" cx="35%" cy="30%" r="70%">
+            <stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#cfd3d6"/>
+            <stop offset=".6" stop-color="#7d8286"/><stop offset="1" stop-color="#232527"/>
+          </radialGradient>
+          <linearGradient id="woodg" x1="0" x2="1"><stop offset="0" stop-color="#b98653"/><stop offset=".5" stop-color="#d6a874"/><stop offset="1" stop-color="#b07e4c"/></linearGradient>
+        </defs>
+
+        <!-- wooden tripod stand -->
+        <g fill="url(#woodg)">
+          <rect x="145" y="340" width="10" height="170" rx="3"/>
+          <path d="M146 500 C 130 540 112 575 96 606 L 104 610 C 122 580 140 548 154 512 Z"/>
+          <path d="M154 500 C 170 540 188 575 204 606 L 196 610 C 178 580 160 548 146 512 Z"/>
+          <path d="M146 505 L 147 614 L 153 614 L 154 505 Z" opacity=".8"/>
+        </g>
+
+        <!-- dress form torso -->
+        <path d="M130 40 h40 v18 C 200 66 228 74 232 92 C 236 110 222 120 220 150 C 218 185 196 210 196 240 C 196 270 218 290 216 330 L 206 352 H 94 L 84 330 C 82 290 104 270 104 240 C 104 210 82 185 80 150 C 78 120 64 110 68 92 C 72 74 100 66 130 58 Z"
+              fill="#f1efea" stroke="#c9c6bf" stroke-width="1"/>
+        <ellipse cx="150" cy="40" rx="22" ry="5" fill="url(#woodg)"/>
+        <rect x="147" y="28" width="6" height="12" fill="url(#woodg)"/>
+        <path d="M150 62 V 350" stroke="#d8d5ce" stroke-width=".6"/>
+
+        <!-- LOOK 01 : white structured jacket, belt, pencil skirt -->
+        <g class="look on" data-look="0">
+          <path d="M90 296 H210 L 205 472 H 95 Z" fill="#f7f7f5" stroke="#9a9a96" stroke-width=".8"/>
+          <path d="M150 444 V472" stroke="#9a9a96" stroke-width=".8"/>
+          <path d="M128 58 C 140 66 160 66 172 58 C 204 66 230 76 236 96 L 246 300 L 228 302 L 222 140 C 216 175 200 205 202 240 C 206 265 218 280 220 306 H 80 C 82 280 94 265 98 240 C 100 205 84 175 78 140 L 72 302 L 54 300 L 64 96 C 70 76 96 66 128 58 Z"
+                fill="#fdfdfc" stroke="#9a9a96" stroke-width=".8"/>
+          <path d="M128 58 L150 168 L172 58" fill="none" stroke="#9a9a96" stroke-width=".8"/>
+          <path d="M150 168 V306" stroke="#9a9a96" stroke-width=".6"/>
+          <rect x="96" y="232" width="108" height="9" fill="#e3e5e6" stroke="#9a9a96" stroke-width=".6"/>
+          <circle cx="132" cy="236.5" r="3" fill="url(#steel)"/>
+          <circle cx="150" cy="186" r="4.2" fill="url(#steel)"/>
+        </g>
+
+        <!-- LOOK 02 : grey knit, black pencil skirt -->
+        <g class="look" data-look="1">
+          <path d="M100 262 H200 C 206 330 208 400 204 452 H 96 C 92 400 94 330 100 262 Z" fill="#141414"/>
+          <path d="M150 420 V452" stroke="#444" stroke-width=".8"/>
+          <path d="M132 54 h36 v10 C 200 70 226 78 232 96 L 244 290 L 230 292 L 220 140 C 216 175 200 210 202 272 H 98 C 100 210 84 175 80 140 L 70 292 L 56 290 L 68 96 C 74 78 100 70 132 64 Z"
+                fill="#b8bcbf"/>
+          <path d="M132 54 h36" stroke="#9fa3a6" stroke-width="3"/>
+          <g stroke="#a7abae" stroke-width=".5">
+            <path d="M110 120 V268"/><path d="M124 100 V270"/><path d="M138 90 V272"/><path d="M162 90 V272"/><path d="M176 100 V270"/><path d="M190 120 V268"/>
+          </g>
+        </g>
+
+        <!-- LOOK 03 : black leather collarless jacket + pencil skirt -->
+        <g class="look" data-look="2">
+          <path d="M92 290 H208 L 204 470 C 180 476 168 462 150 470 H 96 Z" fill="#161616"/>
+          <path d="M128 56 C 140 62 160 62 172 56 C 204 64 230 74 236 96 L 250 312 L 230 314 L 222 140 C 216 175 202 205 204 240 C 206 262 214 278 214 298 H 86 C 86 278 94 262 96 240 C 98 205 84 175 78 140 L 70 314 L 50 312 L 64 96 C 70 74 96 64 128 56 Z"
+                fill="#1c1c1c"/>
+          <path d="M128 56 C 140 66 160 66 172 56" fill="none" stroke="#3a3a3a" stroke-width="1"/>
+          <path d="M150 64 V298" stroke="#333" stroke-width=".8"/>
+          <circle cx="150" cy="100" r="2.6" fill="#2e2e2e"/>
+          <circle cx="150" cy="170" r="3.6" fill="url(#steel)"/>
+          <circle cx="150" cy="240" r="2.6" fill="#2e2e2e"/>
+        </g>
+
+        <!-- measurements (on hover) -->
+        <g class="measure">
+          <line x1="40" y1="150" x2="260" y2="150"/><text x="262" y="152">BUST 84</text>
+          <line x1="40" y1="240" x2="260" y2="240"/><text x="262" y="242">WAIST 64</text>
+          <line x1="40" y1="325" x2="260" y2="325"/><text x="262" y="327">HIP 90</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-meta caps">
+    London<br>Womenswear<br><span style="color:var(--mute)">Collection 01 — coming soon</span>
+  </div>
+
+  <div class="looks caps" id="looks">
+    <button class="on" data-i="0">01<span class="serif">Belted jacket</span></button>
+    <button data-i="1">02<span class="serif">Knit &amp; pencil</span></button>
+    <button data-i="2">03<span class="serif">Black leather</span></button>
+  </div>
+  <div class="hint caps">Move to turn the form</div>
+</div>
+
+<div class="marquee caps"><div class="track">
+  <span>MA SEY</span><span>Collection 01</span><span>Made in London</span><span>Steel &amp; cloth</span>
+  <span>MA SEY</span><span>Collection 01</span><span>Made in London</span><span>Steel &amp; cloth</span>
+  <span>MA SEY</span><span>Collection 01</span><span>Made in London</span><span>Steel &amp; cloth</span>
+  <span>MA SEY</span><span>Collection 01</span><span>Made in London</span><span>Steel &amp; cloth</span>
+</div></div>
+
+<!-- COLLECTION -->
+<section id="collection">
+  <div class="head rv">
+    <h2>Collection 01</h2>
+    <span class="caps" style="color:var(--mute)">Six looks · Studio, London</span>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- DETAILS -->
+<section class="details" id="details">
+  <div class="ballbox" id="ballbox">
+    <div class="ball"></div>
+    <div class="ball small s1"></div><div class="ball small s2"></div><div class="ball small s3"></div>
+  </div>
+  <div class="rv">
+    <span class="caps">The details</span>
+    <p>Steel ball fastenings, narrow belts and a woven grey label. Pieces cut close to the body and finished by hand.</p>
+    <p class="serif" style="margin-top:28px;font-size:22px;color:var(--mute)">— placeholder copy, to be written with the designer</p>
+  </div>
+</section>
+
+<!-- NOTIFY -->
+<section class="notify" id="notify">
+  <span class="caps" style="color:var(--mute)">Launching soon</span>
+  <h2 class="rv">Be the first</h2>
+  <form id="nf">
+    <input type="email" placeholder="Email address" required aria-label="Email address">
+    <button class="caps" type="submit">Notify me</button>
+  </form>
+</section>
+</main>
+
+<footer class="caps">
+  <a href="mailto:info@ma-sey.com">info@ma-sey.com</a>
+  <span>
+    <a href="https://www.instagram.com/ma__sey/" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp;
+    <a href="https://www.instagram.com/honeymasseyy/" target="_blank" rel="noopener">Designer</a>
+  </span>
+  <span>© MA SEY — homepage concept</span>
+</footer>
+
+<script>
+/* ---- collection grid: real photos from /photos ---- */
+const looks=[
+  ["Collarless jacket","look-01-ice-collarless-suit","01","04"],
+  ["Funnel collar, belted","look-02-ice-funnel-belted-suit","02","05"],
+  ["Marl knit, ice skirt","look-03-marl-knit-ice-skirt","01","02"],
+  ["Marl knit, black skirt","look-04-marl-knit-black-skirt","01","03"],
+  ["Black leather suit","look-05-black-leather-suit","01","03"],
+  ["Gathered skirt","look-06-ivory-jacket-gathered-skirt","01","gathered-skirt-flat"],
+];
+const grid=document.getElementById('grid');
+looks.forEach(([name,dir,a,b],i)=>{
+  const n=String(i+1).padStart(2,'0');
+  const f=document.createElement('figure');
+  f.className='rv';
+  f.innerHTML=`<div class="ph caps">Look ${n}</div>
+    <picture><source srcset="photos/${dir}/${a}-sm.webp" type="image/webp"><img src="photos/${dir}/${a}-sm.jpg" alt="Look ${n}, ${name}" loading="lazy" onerror="this.remove()"></picture>
+    <picture class="alt"><source srcset="photos/${dir}/${b}-sm.webp" type="image/webp"><img src="photos/${dir}/${b}-sm.jpg" alt="" loading="lazy" onerror="this.remove()"></picture>
+    <figcaption class="caps"><span>Look ${n}</span><span class="serif" style="letter-spacing:0;text-transform:none;font-size:15px">${name}</span></figcaption>`;
+  grid.appendChild(f);
+});
+
+/* ---- dress form: switch looks ---- */
+const lookEls=[...document.querySelectorAll('.look')];
+const btns=[...document.querySelectorAll('#looks button')];
+let cur=0,timer;
+function show(i){
+  cur=i;
+  lookEls.forEach((g,k)=>g.classList.toggle('on',k===i));
+  btns.forEach((b,k)=>b.classList.toggle('on',k===i));
+}
+btns.forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.i);clearInterval(timer)}));
+timer=setInterval(()=>show((cur+1)%3),4500);
+
+/* ---- dress form: turn with pointer ---- */
+const hero=document.getElementById('hero'),form=document.getElementById('form');
+hero.addEventListener('pointermove',e=>{
+  const r=hero.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  form.style.transform=`rotateY(${x*28}deg) rotateX(${-y*6}deg)`;
+});
+hero.addEventListener('pointerleave',()=>form.style.transform='');
+
+/* ---- steel balls catch the light ---- */
+const balls=document.querySelectorAll('.ball');
+window.addEventListener('pointermove',e=>{
+  const hx=20+(e.clientX/innerWidth)*30, hy=15+(e.clientY/innerHeight)*30;
+  balls.forEach(b=>{b.style.setProperty('--hx',hx+'%');b.style.setProperty('--hy',hy+'%')});
+});
+
+
+/* ---- scroll reveal ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ---- notify form (no backend yet: opens an email) ---- */
+document.getElementById('nf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=e.target.querySelector('input').value;
+  location.href=`mailto:info@ma-sey.com?subject=Notify me&body=Please add ${encodeURIComponent(v)} to the launch list.`;
+});
+</script>
+</body>
+</html>

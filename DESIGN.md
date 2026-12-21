@@ -18,7 +18,7 @@ The photos do the talking. The interface is a white wall, a hairline and a label
 ### Banned
 Gradients on UI surfaces · glassmorphism / backdrop blur · drop shadows on cards · rounded corners (radius 0 everywhere, except true circles such as the steel ball) · pill buttons · emoji · stock icon sets · custom cursor · bounce / spring / elastic easing · parallax on scroll · auto-playing video · generic hero copy ("Elevate your style").
 
-*Exception:* the steel ball and the wooden stand inside the dress-form SVG use radial or linear fills, because they depict physical materials. They are illustration, not UI.
+*Exception:* the steel ball and the wooden stand (in the dress-form SVG and the 3D scene) use real material shading, because they depict physical materials. They are illustration, not UI. The 3D hero adds a very fine film grain inside its canvas; nothing else on the site uses post-processing.
 
 ---
 
@@ -108,7 +108,7 @@ Presets:
 
 **Reduced motion** (`prefers-reduced-motion: reduce`): no transforms, sway, marquee, auto-rotation or form-turn. Crossfades become instant swaps. Reveals render visible. Smooth scroll is off.
 
-**Auto-rotation** of the dress-form looks (every 5s) stops permanently on any hover, focus or click in the hero, and pauses while the hero is off-screen or the tab is hidden.
+**Auto-rotation** of the dress-form looks (every 6s) stops permanently on any hover, focus or click in the hero, and pauses while the hero is off-screen or the tab is hidden.
 
 ---
 
@@ -123,6 +123,15 @@ The logo SVG at `min(118vw, 1500px)`, `ink` at 6% opacity, centred behind the he
 ### Dress form
 An inline SVG: an ivory torso on a wooden tripod. It has **six** outfit layers, one per look (the concept had three), each a simplified flat of that look. Look switcher at bottom right: `01 · serif name`, with the active one in `ink` and marked by a 6px steel ball. Under it, a "Shop look →" link to `/lookbook#look-0N`.
 - **Measurements:** dashed hairlines with `BUST · WAIST · HIP` in `caps-sm`. They appear on hover, and through a "Show measurements" toggle for keyboard and touch. Values come from `data/products.ts` (`formMeasurements`) and are marked TBC.
+
+### 3D hero (home only)
+The SVG form is the base layer. After first paint, on a device with a real GPU and without reduced motion, a React Three Fiber scene loads (`components/home/three/`) and crossfades in over it. The canvas is transparent: the studio wall, brick and giant wordmark behind it are the page's own HTML.
+- **Form:** linen-covered torso (procedural, bust 84 / waist 64 / hip 90 cm), turned wooden neck cap, pale oak tripod. The torso turns on the pole; the tripod stays still.
+- **Garments:** one `<Garment look>` per look. It loads `/public/models/<look-id>.glb` if the designer supplies one, otherwise the procedural shells (leather with a fine pebble grain, marl knit). Steel balls are instanced mirror steel and are the only clickable detail.
+- **Light:** one key softbox, fill, rim, a studio environment of light panels (no downloaded HDR), a soft contact shadow.
+- **Motion:** the camera dollies in while the form rises out of its shadow; the first look drapes on (1.2s). Changing looks lifts the current one away in a noise dissolve, bottom to top, while the next settles from above. Auto-turn once every 40s; drag turns it. The camera follows the pointer by a few centimetres. Scrolling out of the hero pulls the camera back and slides the form left (the one scroll-linked movement on the site).
+- **Details:** hover shows dashed bust/waist/hip rings with caps labels; clicking a steel ball moves the camera to a close-up with a caption (Esc or click returns). Keyboard users get the same close-ups through hidden "Close-up" buttons that appear on focus.
+- **Fallbacks:** no WebGL, a software renderer, reduced motion or any runtime error → the SVG form. Slow frames → pixel ratio 1 and no grain.
 
 ### Steel ball
 A CSS circle with a radial highlight that follows the pointer (as in the concept). Sizes: 6px (active marker), 8px (bag count dot), up to 46% (details band). In the details band, three small balls drift on pointer move at 0.3× pointer speed.

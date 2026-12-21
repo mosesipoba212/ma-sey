@@ -2,19 +2,34 @@
 
 /* eslint-disable @next/next/no-img-element -- giant SVG wordmark: vector, decorative */
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { looks } from "@/data/products";
 import { DressFormSvg } from "./DressForm";
 
-const AUTO_MS = 5000;
+const AUTO_MS = 6000;
 
-export function DressFormHero() {
+// The 3D scene loads after first paint, on the home page only. The SVG form stays as the fallback.
+const HeroCanvas = dynamic(() => import("./three/HeroCanvas"), { ssr: false });
+
+type Mode = "svg" | "loading" | "3d";
+
+/** Cheap pre-check only; the scene itself falls back if its context fails or has no real GPU. */
+function canUse3d() {
+  return typeof WebGLRenderingContext !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+export function DressFormHero({ models = [] }: { models?: string[] }) {
   const [active, setActive] = useState(0);
   const [measure, setMeasure] = useState(false);
+  const [mode, setMode] = useState<Mode>("svg");
   const heroRef = useRef<HTMLElement>(null);
   const formRef = useRef<HTMLDivElement>(null);
   const stopped = useRef(false); // set permanently after the visitor interacts
   const visible = useRef(true);
+
+  const on3dReady = useCallback(() => setMode("3d"), []);
+  const on3dFail = useCallback(() => setMode("svg"), []);
 
   const stopAuto = useCallback(() => {
     stopped.current = true;
@@ -34,6 +49,21 @@ export function DressFormHero() {
     return () => {
       window.clearInterval(t);
       io.disconnect();
+    };
+  }, []);
+
+  // start the 3D scene once the page is idle
+  useEffect(() => {
+    if (!canUse3d()) return;
+    let cancelled = false;
+    const start = () => !cancelled && setMode((m) => (m === "svg" ? "loading" : m));
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200));
+    const kick = () => idle(start, { timeout: 2500 });
+    if (document.readyState === "complete") kick();
+    else window.addEventListener("load", kick, { once: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", kick);
     };
   }, []);
 
@@ -81,6 +111,7 @@ export function DressFormHero() {
       onPointerEnter={stopAuto}
       onFocusCapture={stopAuto}
       data-measure={measure ? "on" : undefined}
+      data-scene={mode === "3d" ? "3d" : undefined}
     >
       <h1 id="hero-title" className="sr-only">MA SEY, London womenswear. Collection 01.</h1>
       <div className="ms-brick pointer-events-none absolute inset-0" aria-hidden="true" />
@@ -88,7 +119,23 @@ export function DressFormHero() {
         <img src="/logo/ma-sey-logo-tight.svg" alt="" className="h-auto w-full" width={1500} height={195} />
       </div>
 
-      <div className="ms-stage relative z-10 mt-4 mb-40 aspect-[300/620] w-[min(300px,62vw)] md:mb-6 md:w-[min(340px,34vw,46svh)]">
+      {mode !== "svg" && (
+        <div className={`absolute inset-0 z-10 transition-opacity duration-1000 ${mode === "3d" ? "opacity-100" : "opacity-0"}`}>
+          <HeroCanvas
+            active={active}
+            measure={measure}
+            models={models}
+            label={`Dress form wearing look ${look.number}: ${look.caption}`}
+            onReady={on3dReady}
+            onFail={on3dFail}
+          />
+        </div>
+      )}
+
+      <div
+        className={`ms-stage relative z-10 mt-4 mb-40 aspect-[300/620] w-[min(300px,62vw)] transition-opacity duration-700 md:mb-6 md:w-[min(340px,34vw,46svh)] ${mode === "3d" ? "pointer-events-none opacity-0" : ""}`}
+        aria-hidden={mode === "3d" || undefined}
+      >
         <div ref={formRef} className="ms-form h-full w-full">
           <DressFormSvg active={active} label={`Dress form wearing look ${look.number}: ${look.caption}`} />
         </div>

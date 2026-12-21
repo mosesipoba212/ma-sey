@@ -86,6 +86,7 @@ Images: every product draws from the existing look and detail photos (e.g. the b
 
 1. **Test-mode amount.** Prices are `£—` (null) until the designer sets them. Stripe needs an amount, so the checkout route charges `TEST_PLACEHOLDER_PRICE_PENCE` (£1.00) per item in test mode only, labelled "(test price)" on Stripe. The site keeps showing `£—`. Live keys are refused.
 2. **Project.** The Next app lives in this folder with its own git history; the original homepage concept is kept unchanged in `concept/index.html`.
+3. **3D hero.** The home hero runs a React Three Fiber scene over the SVG form, which stays as the fallback. The canvas is transparent so the page wall shows through; for that reason depth of field (which needs an opaque frame) is replaced by the softly blurred brick behind the canvas, and only film grain remains as a post effect. Rotation is applied to the form on its pole (drag with damping), not an orbiting camera, so the studio lights stay fixed.
 
 ## Stages
 

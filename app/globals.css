@@ -246,6 +246,7 @@ dialog.modal { margin: auto; padding: 0; border: 1px solid var(--color-line); ba
   background-image: linear-gradient(rgb(0 0 0 / 0.035) 1px, transparent 1px), linear-gradient(90deg, rgb(0 0 0 / 0.035) 1px, transparent 1px);
   background-size: 120px 40px, 120px 80px;
 }
+.ms-hero[data-scene="3d"] .ms-brick { filter: blur(1px); } /* the wall sits out of focus behind the 3D form */
 .ms-stage { perspective: 900px; }
 .ms-form { transform-style: preserve-3d; transition: transform 600ms var(--ease-quiet); will-change: transform; }
 .ms-look { opacity: 0; transform: translateY(-18px); transform-box: view-box; transition: opacity 900ms ease, transform var(--dur-look) var(--ease-quiet); }

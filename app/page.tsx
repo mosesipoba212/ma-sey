@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import Link from "next/link";
 import { DressFormHero } from "@/components/home/DressFormHero";
 import { Marquee } from "@/components/home/Marquee";
@@ -8,11 +10,23 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SignUpForm } from "@/components/ui/SignUpForm";
 import { products } from "@/data/products";
 
+/** Garment models supplied by the designer: public/models/<look-id>.glb (read at build time). */
+function suppliedModels() {
+  try {
+    return fs
+      .readdirSync(path.join(process.cwd(), "public", "models"))
+      .filter((f) => f.endsWith(".glb"))
+      .map((f) => f.replace(/\.glb$/, ""));
+  } catch {
+    return [];
+  }
+}
+
 export default function Home() {
   const featured = [...products].sort((a, b) => a.order - b.order).slice(0, 4);
   return (
     <>
-      <DressFormHero />
+      <DressFormHero models={suppliedModels()} />
       <Marquee />
 
       <section aria-labelledby="collection-title" className="gutter py-24 md:py-40">

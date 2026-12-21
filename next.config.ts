@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { LAUNCHED } from "./lib/site";
 
 const nextConfig: NextConfig = {
   agentRules: false,
@@ -14,6 +15,8 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
+    // Unpublished until the designer signs off (lib/site.ts → LAUNCHED).
+    if (LAUNCHED) return [];
     return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
   },
 };

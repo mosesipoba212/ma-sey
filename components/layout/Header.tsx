@@ -25,8 +25,6 @@ export function Header() {
     return () => window.removeEventListener("scroll", on);
   }, []);
 
-  // close the menu on navigation
-  useEffect(() => setMenu(false), [pathname]);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
@@ -77,9 +75,9 @@ export function Header() {
             </button>
           </div>
           <nav aria-label="Mobile" className="mt-12 flex flex-col gap-2">
-            <Link href="/" className="py-2 text-h2">Home</Link>
+            <Link href="/" className="py-2 text-h2" onClick={() => setMenu(false)}>Home</Link>
             {NAV_ALL.map((n) => (
-              <Link key={n.href} href={n.href} className="py-2 text-h2" aria-current={isActive(n.href) ? "page" : undefined}>
+              <Link key={n.href} href={n.href} className="py-2 text-h2" onClick={() => setMenu(false)} aria-current={isActive(n.href) ? "page" : undefined}>
                 {n.label}
               </Link>
             ))}

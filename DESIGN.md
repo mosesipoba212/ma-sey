@@ -2,7 +2,7 @@
 
 Collection 01 · concept build · v0.1 (for designer sign-off)
 
-Settings: variance LOW · motion MEDIUM-LOW · density LOW. Minimalist, not brutalist.
+Direction: low variance, medium-low motion, low density. Minimalist, not brutalist.
 Reference points: Jil Sander and Helmut Lang (restraint, clinical white), Zara (editorial grid, oversized type over image).
 The photos do the talking. The interface is a white wall, a hairline and a label.
 
@@ -60,8 +60,8 @@ Single light theme. The brand is a white studio, so there is no dark mode. `colo
 | `lead` | clamp(19px, 2.2vw, 28px) | 300 | 0 | 1.45 | Editorial paragraphs (max 32ch) |
 | `body` | 15px | 300 | 0.01em | 1.65 | Running text (max 62ch) |
 | `small` | 13px | 400 | 0.01em | 1.5 | Accordion content, legal |
-| `caps` | 11px | 400 | 0.28em | 1.6 | Labels, nav, buttons (uppercase) |
-| `caps-sm` | 10px | 500 | 0.32em | 1.6 | Meta only (look numbers on images). Never for anything you need to read |
+| `caps` | 12px → 11px (from 760px) | 400 | 0.28em | 1.6 | Labels, nav, buttons (uppercase) |
+| `caps-sm` | 11px → 10px (from 760px) | 500 | 0.32em | 1.6 | Meta only (look numbers on images). Never for anything you need to read |
 | `serif` | 15–22px | 300 italic | 0 | 1.3 | Look names |
 
 Numbers use `font-variant-numeric: tabular-nums` in the bag, the size guide and prices.
@@ -122,7 +122,7 @@ The logo SVG at `min(118vw, 1500px)`, `ink` at 6% opacity, centred behind the he
 
 ### Dress form
 An inline SVG: an ivory torso on a wooden tripod. It has **six** outfit layers, one per look (the concept had three), each a simplified flat of that look. Look switcher at bottom right: `01 · serif name`, with the active one in `ink` and marked by a 6px steel ball. Under it, a "Shop look →" link to `/lookbook#look-0N`.
-- **Measurements:** dashed hairlines with `BUST · WAIST · HIP` in `caps-sm`. They appear on hover, on keyboard focus of the stage, and on tap on touch screens (a toggle button with the label "Show measurements"). Values come from `data/products.ts` (`formMeasurements`) and are marked TBC.
+- **Measurements:** dashed hairlines with `BUST · WAIST · HIP` in `caps-sm`. They appear on hover, and through a "Show measurements" toggle for keyboard and touch. Values come from `data/products.ts` (`formMeasurements`) and are marked TBC.
 
 ### Steel ball
 A CSS circle with a radial highlight that follows the pointer (as in the concept). Sizes: 6px (active marker), 8px (bag count dot), up to 46% (details band). In the details band, three small balls drift on pointer move at 0.3× pointer speed.

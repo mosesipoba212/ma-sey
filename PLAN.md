@@ -82,13 +82,12 @@ Images: every product draws from the existing look and detail photos (e.g. the b
 5. Cancel → `/checkout/cancelled`, with the bag intact.
 6. Safety: `STRIPE_SECRET_KEY` must start with `sk_test_`, otherwise the route returns 503. Keys come from `.env.local` only; `.env.example` is committed.
 
-## Decisions to confirm before I build
+## Decisions
 
-1. **Test-mode amount.** Prices are `£—` (null), but Stripe needs an amount. Proposal: a constant `TEST_PLACEHOLDER_PRICE_PENCE = 100` (£1.00), used *only* by the checkout route in test mode and shown on Stripe as "(test price)". The site itself keeps showing `£—`.
-2. **Project location / git.** Your whole `Downloads` folder is a git repo. Proposal: scaffold the Next app in this folder (`ma-sey/ma-sey`), move the original concept to `concept/index.html` untouched, and run `git init` here so the site has its own history.
-3. **Missing skills.** `taste-skill` and `ui-ux-pro-max` are not installed in this environment. I applied their stated settings (variance LOW, motion MEDIUM-LOW, density LOW) by hand in DESIGN.md. If you install them, I'll run them against this before building.
+1. **Test-mode amount.** Prices are `£—` (null) until the designer sets them. Stripe needs an amount, so the checkout route charges `TEST_PLACEHOLDER_PRICE_PENCE` (£1.00) per item in test mode only, labelled "(test price)" on Stripe. The site keeps showing `£—`. Live keys are refused.
+2. **Project.** The Next app lives in this folder with its own git history; the original homepage concept is kept unchanged in `concept/index.html`.
 
-## Stages (dev server and desktop/mobile check after each)
+## Stages
 
 1. Scaffold, tokens, fonts, layout (header, label, footer, menu), noindex, metadata
 2. Home (6-look dress form, measurements, contact sheet, details, sign-up)

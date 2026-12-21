@@ -23,8 +23,8 @@
   --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-cormorant), "Times New Roman", serif;
 
-  --text-caps-sm: 10px;
-  --text-caps: 11px;
+  --text-caps-sm: 11px;
+  --text-caps: 12px;
   --text-small: 13px;
   --text-body: 15px;
   --text-lead: clamp(19px, 2.2vw, 28px);
@@ -55,7 +55,7 @@
   color-scheme: light;
 }
 @media (min-width: 760px) {
-  :root { --gutter: 28px; --header-h: 64px; }
+  :root { --gutter: 28px; --header-h: 64px; --text-caps: 11px; --text-caps-sm: 10px; }
 }
 @media (min-width: 1440px) {
   :root { --gutter: 40px; }

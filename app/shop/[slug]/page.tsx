@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/shop/[slug]">): P
     title,
     description: p.summary,
     alternates: { canonical: `/shop/${p.slug}` },
-    openGraph: { title: `${title} · MA SEY`, description: p.summary, images: [{ url: p.images[0].src, alt: p.images[0].alt }] },
+    openGraph: { title: `${title} · MA SEY`, description: p.summary },
   };
 }
 

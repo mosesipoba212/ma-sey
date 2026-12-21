@@ -13,7 +13,7 @@ export function ProductCard({ product: p, sizes = "(min-width: 1024px) 25vw, (mi
       </span>
       <span className="mt-3 flex items-baseline justify-between gap-3 px-0.5">
         <span className="min-w-0">
-          <span className="block truncate">{p.name}</span>
+          <span className="block">{p.name}</span>
           <span className="caps block text-mute">{colourLabel(p.colour)}</span>
         </span>
         <Price pence={p.pricePence} className="shrink-0 whitespace-nowrap" />

@@ -10,7 +10,8 @@ export interface BagLine {
   qty: number;
 }
 
-export const MAX_QTY = 5;
+export { MAX_QTY } from "./bag-limits";
+import { MAX_QTY } from "./bag-limits";
 
 interface BagState {
   lines: BagLine[];

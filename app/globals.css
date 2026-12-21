@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* Design tokens: see DESIGN.md. No hex values in components. */
-@theme {
+@theme static {
   --color-paper: #fbfbfa;
   --color-ice: #e9ecee;
   --color-label: #d9dde0;
@@ -59,6 +59,10 @@
 }
 @media (min-width: 1440px) {
   :root { --gutter: 40px; }
+}
+
+@utility gutter {
+  padding-inline: var(--gutter);
 }
 
 @layer base {
@@ -121,7 +125,6 @@
     letter-spacing: 0;
     text-transform: none;
   }
-  .gutter { padding-inline: var(--gutter); }
   .tnum { font-variant-numeric: tabular-nums; }
 
   /* underline preset */
@@ -160,6 +163,9 @@
     display: inline-block;
     border-radius: 9999px;
     aspect-ratio: 1;
+    height: auto;
+    flex-shrink: 0;
+    align-self: center;
     background: radial-gradient(circle at var(--hx, 35%) var(--hy, 30%), #fff 0 4%, #d7dadc 14%, #8b9094 42%, #3c3f42 72%, #1b1c1e 100%);
   }
 
